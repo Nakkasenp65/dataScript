@@ -1,0 +1,20 @@
+{
+  "name": "datascript",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.13.0",
+    "csv-parse": "^6.1.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.13.0"
+  }
+}

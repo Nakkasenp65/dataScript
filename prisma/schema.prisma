@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id                  String  @id @default(auto()) @map("_id") @db.ObjectId
+  uniqueId            String  @unique
+  brand               String?
+  model               String?
+  capacity            String?
+  color               String?
+  price               Int?
+  imageUrl            String?
+  downPaymentAmount   Int?
+  downPaymentPercent  Int?
+  installment6Months  Int?
+  installment10Months Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([downPaymentAmount])
+  @@index([brand, downPaymentAmount])
+  @@map("Product")
+}
